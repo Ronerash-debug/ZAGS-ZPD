@@ -1,0 +1,315 @@
+/* style.css — общие стили для всех страниц */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    /* Общий фон всей страницы — wallpaper.png с полупрозрачным наложением */
+    background: 
+        linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
+        url('images/wallpaper.png') center / cover no-repeat;
+    color: #1a1a1a;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    /* Убираем белый фон, чтобы был виден общий фон body */
+    background: transparent;
+    min-height: 100vh;
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0 20px;
+    border-bottom: 2px solid #E6F0FA;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    /* Чтобы шапка была читаема на фоне, добавим полупрозрачный фон */
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    padding: 15px 25px;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0033A0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo i {
+    font-size: 2rem;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+.nav a {
+    color: #0033A0;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: 0.2s;
+    font-size: 0.95rem;
+}
+.nav a:hover {
+    background: #E6F0FA;
+}
+.nav a.active {
+    background: #0033A0;
+    color: white;
+}
+
+/* Основной контент */
+.page-title {
+    font-size: 2rem;
+    color: #0033A0;
+    margin-bottom: 1.2rem;
+    border-left: 8px solid #0033A0;
+    padding-left: 20px;
+}
+
+/* Карточки и блоки — они остаются белыми для читаемости */
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,51,160,0.08);
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    border: 1px solid #eef3f8;
+}
+
+.card-highlight {
+    background: #E6F0FA;
+}
+
+.card-beige {
+    background: #FDF5E6;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+ul li {
+    padding-left: 32px;
+    position: relative;
+    margin-bottom: 0.8rem;
+    font-size: 1.05rem;
+}
+ul li i {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    color: #0033A0;
+    width: 24px;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+/* Таблица пособий */
+.benefits-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.benefits-table th {
+    background: #0033A0;
+    color: white;
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: 700;
+}
+.benefits-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #eaeef5;
+}
+.benefits-table tr:last-child td {
+    border-bottom: none;
+}
+.benefits-table tr:nth-child(even) td {
+    background: #f8faff;
+}
+.benefits-table .note {
+    font-size: 0.85rem;
+    color: #4a5a6e;
+}
+
+/* Контакты */
+.contact-line {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 0.8rem;
+    font-size: 1.05rem;
+    flex-wrap: wrap;
+}
+.contact-line .label {
+    font-weight: 700;
+    color: #0033A0;
+    min-width: 200px;
+}
+.contact-line .field {
+    border-bottom: 2px dashed #0033A0;
+    min-width: 200px;
+    padding: 0 6px;
+    display: inline-block;
+}
+.contact-line .field.empty {
+    color: #7f8fa4;
+}
+
+/* Герой (только для главной) — без изменений, его фон hero-bg.png */
+.hero {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #b3d4f0;
+    background-image: url('images/hero-bg.png');
+    background-size: contain;
+    background-position: right bottom;
+    background-repeat: no-repeat;
+    position: relative;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 24px rgba(0,51,160,0.12);
+}
+.hero-overlay {
+    background: rgba(255,255,255,0.6);
+    padding: 40px 45px;
+    border-radius: 20px;
+}
+.hero-overlay h1 {
+    font-size: 2.4rem;
+    color: #0033A0;
+    margin-bottom: 0.8rem;
+}
+.hero-overlay p {
+    font-size: 1.1rem;
+    color: #1e2a3a;
+    max-width: 800px;
+}
+.hero-overlay .signature {
+    margin-top: 1.5rem;
+    font-weight: 700;
+    color: #0033A0;
+    text-align: right;
+    font-size: 1.1rem;
+}
+
+/* Баннер для страниц (верхняя часть с фоном) */
+.page-banner {
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    min-height: 140px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.page-banner .banner-overlay {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(1px);
+    padding: 25px 30px;
+    border-radius: 16px;
+}
+.page-banner .banner-overlay h2 {
+    border-left: 6px solid #0033A0;
+    padding-left: 18px;
+    font-size: 2rem;
+    color: #0033A0;
+    margin: 0;
+}
+
+/* Фоновые изображения для баннеров других страниц (можно заменить) */
+.bg-medical {
+    background-image: url('https://images.unsplash.com/photo-1631815588090-d4bfec5b1c12?w=1200&h=300&fit=crop&crop=center');
+}
+.bg-homecare {
+    background-image: url('https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1200&h=300&fit=crop&crop=center');
+}
+.bg-nutrition {
+    background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&h=300&fit=crop&crop=center');
+}
+.bg-benefits {
+    background-image: url('https://images.unsplash.com/photo-1616077168070-d2a7aff8d2cf?w=1200&h=300&fit=crop&crop=center');
+}
+.bg-documents {
+    background-image: url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1200&h=300&fit=crop&crop=center');
+}
+.bg-kindergarten {
+    background-image: url('https://images.unsplash.com/photo-1587654780291-39c9404d7463?w=1200&h=300&fit=crop&crop=center');
+}
+.bg-contacts {
+    background-image: url('https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1200&h=300&fit=crop&crop=center');
+}
+
+/* Футер */
+.footer {
+    text-align: center;
+    padding: 25px 0 10px;
+    border-top: 1px solid #eaeef5;
+    margin-top: 30px;
+    color: #7f8fa4;
+    font-size: 0.85rem;
+    background: rgba(255,255,255,0.7);
+    border-radius: 12px;
+}
+.footer i {
+    color: #0033A0;
+}
+
+/* Адаптивность для ПК (широкие экраны) */
+@media (max-width: 992px) {
+    .wrapper { padding: 15px; }
+    .hero-overlay h1 { font-size: 2rem; }
+    .page-title { font-size: 1.8rem; }
+    .header { padding: 10px 15px; }
+}
+@media (max-width: 768px) {
+    .header { 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: 10px; 
+    }
+    /* Исправленное отображение навигации на мобильных */
+    .nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        width: 100%;
+    }
+    .nav a {
+        display: block;
+        text-align: center;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: rgba(0,51,160,0.05);
+        font-size: 1rem;
+    }
+    .nav a.active {
+        background: #0033A0;
+        color: white;
+    }
+    .nav a:hover {
+        background: #E6F0FA;
+    }
+    .hero-overlay { padding: 25px; }
+    .hero-overlay h1 { font-size: 1.6rem; }
+    .contact-line .label { min-width: 140px; }
+}
